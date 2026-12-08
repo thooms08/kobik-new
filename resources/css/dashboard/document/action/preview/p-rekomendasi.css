@@ -1,0 +1,389 @@
+.measure-portrait {
+    background: #fff;
+    width: 473px;
+    padding: 11px 34px 47px 39px;
+    position: absolute;
+    top: -99999px;
+    left: 0;
+    pointer-events: none;
+    z-index: -1;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.9px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.measure-portrait.measure-c {
+    padding-top: 45px;
+}
+
+.measure-landscape {
+    background: #fff;
+    width: 669px;
+    padding: 56px 34px 34px 34px;
+    position: absolute;
+    top: -99999px;
+    left: 0;
+    pointer-events: none;
+    z-index: -1;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.9px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.preview-sheet-viewport.landscape {
+    top: 56px;
+    left: 34px;
+    right: 34px;
+}
+
+.preview-sheet-content {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+/* Gaya dasar untuk salinan landscape (tanpa padding — padding diatur oleh viewport) */
+.preview-sheet-viewport.landscape .preview-sheet-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.9px;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.kop-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1px;
+}
+
+.kop-table td {
+    padding: 0;
+    vertical-align: middle;
+}
+
+.kop-logo-cell {
+    width: 40px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.kop-logo {
+    width: 36px;
+    height: auto;
+}
+
+.kop-text-cell {
+    text-align: center;
+    vertical-align: bottom;
+    padding: 0 3.5px 1px;
+}
+
+.kop-spacer-cell {
+    width: 40px;
+}
+
+.k-pemerintah {
+    font-size: 8.9px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.k-dinas {
+    font-size: 14.3px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-top: 0.6px;
+}
+
+.k-alamat1,
+.k-alamat2 {
+    font-size: 6.85px;
+    line-height: 1.4;
+}
+
+.line-thick {
+    border-top: 2.4px solid #000;
+    margin: 2px 0 0.6px;
+}
+
+.line-thin {
+    border-top: 0.8px solid #000;
+    margin-bottom: 2.5px;
+}
+
+.yth-wrap {
+    margin: 4px 0;
+    font-size: 8.9px;
+}
+
+.yth-table {
+    border-collapse: collapse;
+}
+
+.yth-table td {
+    padding: 0.6px 0;
+    vertical-align: top;
+}
+
+.yth-table .td-yth {
+    white-space: nowrap;
+    padding-right: 3px;
+}
+
+.yth-table .td-no {
+    padding-right: 2px;
+    white-space: nowrap;
+}
+
+.yth-di {
+    margin-left: 13px;
+    margin-top: 2px;
+}
+
+.yth-kota {
+    letter-spacing: 3px;
+    margin-left: 17px;
+}
+
+.b-section-body {
+    margin-left: 22.5px;
+}
+
+.tbl-isu-b {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.9px;
+    line-height: 1.2;
+    margin: 3px 0;
+    table-layout: fixed;
+}
+
+.tbl-isu-b .b-row-header .b-th {
+    border: 0.60px solid #000;
+    padding: 2.38px 3.18px;
+    font-size: 8.9px;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    background: #fff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.tbl-isu-b .b-row-data .b-td {
+    border: 0.60px solid #000;
+    padding: 2.38px 3.18px;
+    vertical-align: top;
+    font-size: 8.9px;
+    line-height: 1.2;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.b-td-no {
+    text-align: left;
+}
+.b-td-kategori {
+    text-align: left;
+}
+.b-td-berita {
+    text-align: justify;
+}
+.b-td-aduan {
+    text-align: center;
+}
+.b-td-sumber {
+    text-align: center;
+}
+.b-td-instansi {
+    text-align: left;
+}
+.b-td-rekkom {
+    text-align: justify;
+}
+
+.b-judul-text {
+    display: block;
+    font-weight: normal;
+    font-size: 8.9px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.b-sumber-spacer {
+    display: block;
+    height: 2.38px;
+}
+
+.b-sumber-label {
+    display: block;
+    font-size: 6.55px;
+    color: #333;
+    font-weight: normal;
+}
+
+.b-sumber-link {
+    display: block;
+    font-size: 6.55px;
+    color: #0066cc;
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.b-inst-list,
+.b-rekkom-list {
+    margin: 0;
+    padding: 0 0 0 12.7px;
+    list-style-position: outside;
+    list-style-type: decimal;
+    font-size: 8.9px;
+}
+
+.b-inst-list li {
+    margin: 0;
+    padding: 0 0 1.59px;
+    font-size: 8.9px;
+}
+
+.b-rekkom-list li {
+    margin: 0;
+    padding: 0 0 2.38px;
+    font-size: 8.9px;
+    text-align: justify;
+}
+
+.b-inst-list li:last-child,
+.b-rekkom-list li:last-child {
+    padding-bottom: 0;
+}
+
+.ttd {
+    width: 275px;
+    margin-left: auto;
+    margin-right: 0;
+    border-collapse: collapse;
+}
+
+.tbl-isu {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.9px;
+    margin: 3px 0;
+    table-layout: fixed;
+}
+
+.tbl-isu th,
+.tbl-isu td {
+    border: 0.45px solid #000;
+    padding: 1.8px 2.4px;
+    vertical-align: top;
+    text-align: left;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.tbl-isu th {
+    background: #fff;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 8.9px;
+}
+
+.ph {
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.surat-body-c {
+    padding-left: 13.5px;
+    padding-right: 13.5px;
+}
+
+/* ── Judul B (b-section-title) dan body B ─────────────────── */
+.b-section-title {
+    font-weight: bold;
+    margin: 0 0 0;
+    width: 100%;
+}
+.b-section-title .section-title-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.b-section-title .section-title-table td {
+    padding: 0;
+    vertical-align: top;
+    font-weight: bold;
+    font-size: 8.9px;
+}
+.b-section-title .st-point {
+    white-space: nowrap;
+    padding-right: 19.1px; /* 24pt × 0.795 */
+    width: 8px;
+}
+.b-section-body {
+    padding-left: 22.5px; /* 10mm × 2.2525 */
+    font-size: 8.9px;
+    line-height: 1.5;
+    text-align: justify;
+}
+.b-section-body p {
+    margin: 2px 0;
+    font-size: 8.9px;
+    line-height: 1.5;
+    text-align: justify;
+}
+.b-data-terlampir {
+    font-size: 8.9px;
+    margin: 2px 0;
+}
+
+/* ── Garis tepi tabel Bagian B (b-edge-*) ─────────────────── */
+.tbl-isu-b .b-edge-top,
+.tbl-isu-b .b-edge-bottom {
+    border: 0;
+    padding: 0;
+    height: 0;
+    font-size: 0;
+    line-height: 0;
+}
+.tbl-isu-b .b-edge-top  { border-bottom: 0.60px solid #000; }
+.tbl-isu-b .b-edge-bottom { border-top: 0.60px solid #000; }
+
+/* ── Mode record panjang (b-split) ───────────────────────── */
+.tbl-isu-b .b-row-data.b-split .b-td {
+    border-top: 0;
+    border-bottom: 0;
+    padding-top: 0.79px;
+    padding-bottom: 0.79px;
+}
+.tbl-isu-b .b-row-data.b-split .b-td.b-top {
+    border-top: 0.60px solid #000;
+}
+.tbl-isu-b .b-row-data.b-split .b-td.b-bottom {
+    border-bottom: 0.60px solid #000;
+}
+.tbl-isu-b .b-row-data.b-split .b-td-rekkom,
+.tbl-isu-b .b-row-data.b-split .b-rekkom-list,
+.tbl-isu-b .b-row-data.b-split .b-rekkom-list li {
+    text-align: left;
+    padding-bottom: 0;
+}
+
+/* ── Pastikan nomor daftar muncul (browser reset-proof) ───── */
+.b-inst-list  { list-style-type: decimal !important; }
+.b-rekkom-list { list-style-type: decimal !important; }
+.b-rekkom-list li[style*="list-style-type:none"],
+.b-rekkom-list li[style*="list-style-type: none"] {
+    list-style-type: none !important;
+}

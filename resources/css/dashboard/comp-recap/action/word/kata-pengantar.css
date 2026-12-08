@@ -1,0 +1,62 @@
+/* ============================================================
+   kata-pengantar.css — pratinjau browser (action/word)
+   Digunakan di #wordPaperMeasure untuk render preview kertas
+   Semua ukuran dalam pt/cm agar konsisten dengan mPDF
+============================================================ */
+
+/* Font & ukuran dasar */
+.kp-preview {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* Judul 18pt bold center */
+.kp-preview .kp-title {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 14pt 0;
+    line-height: 1.2;
+}
+
+/* Paragraf justify indent 1.25cm */
+.kp-preview .kp-para {
+    font-size: 12pt;
+    text-align: justify;
+    text-indent: 1.25cm;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Spasi antar paragraf */
+.kp-preview .kp-gap {
+    display: block;
+    height: 6pt;
+}
+
+/* Blok TTD — tabel 50/50 */
+.kp-preview .kp-ttd-wrap {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    margin-top: 18pt;
+}
+.kp-preview .kp-ttd-spacer {
+    width: 50%;
+    border: none;
+}
+.kp-preview .kp-ttd-block {
+    width: 50%;
+    border: none;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 12pt;
+}
+.kp-preview .kp-ttd-kota   { text-align: center; margin: 0; line-height: 1.8; }
+.kp-preview .kp-ttd-jabatan { text-align: center; margin: 0; line-height: 1.5; }
+.kp-preview .kp-ttd-space  { display: block; height: 48pt; }
+.kp-preview .kp-ttd-nama   { text-align: center; font-weight: bold; text-decoration: underline; margin: 0; line-height: 1.5; }
+.kp-preview .kp-ttd-pangkat { text-align: center; margin: 0; line-height: 1.5; }
+.kp-preview .kp-ttd-nip    { text-align: center; margin: 0; line-height: 1.5; }

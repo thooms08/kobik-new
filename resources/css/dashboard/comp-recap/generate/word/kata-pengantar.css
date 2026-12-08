@@ -1,0 +1,98 @@
+/* ============================================================
+   kata-pengantar.css — mPDF generate
+   Kertas F4/Folio 215.9mm × 330.2mm
+   Font: Calibri 12pt
+   Margin dokumen diatur di @page pada blade generate
+============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* ── Judul "KATA PENGANTAR" — 18pt bold center ── */
+.kp-title {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 14pt 0;
+    line-height: 1.2;
+}
+
+/* ── Paragraf isi — justify + indent awal 1.25cm ── */
+.kp-para {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+    text-align: justify;
+    text-indent: 1.25cm;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ── Spasi antar paragraf ── */
+.kp-gap {
+    display: block;
+    height: 6pt;
+}
+
+/* ── Blok tanda tangan ──
+   Posisi kanan, baris kota + jabatan + nama + NIP
+   Berdasarkan dokumen asli: rata tengah di kolom kanan 50%
+── */
+.kp-ttd-wrap {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    margin-top: 18pt;
+}
+.kp-ttd-spacer {
+    width: 50%;
+    border: none;
+}
+.kp-ttd-block {
+    width: 50%;
+    border: none;
+    text-align: center;
+    line-height: 1.8;
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+}
+.kp-ttd-kota {
+    text-align: center;
+    margin: 0;
+    line-height: 1.8;
+}
+.kp-ttd-jabatan {
+    text-align: center;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 12pt;
+}
+/* Ruang tanda tangan — 3 baris kosong */
+.kp-ttd-space {
+    display: block;
+    height: 48pt; /* ≈ 3 × line-height 1.5 × 12pt */
+}
+/* Nama: bold + underline */
+.kp-ttd-nama {
+    text-align: center;
+    font-weight: bold;
+    text-decoration: underline;
+    margin: 0;
+    line-height: 1.5;
+}
+.kp-ttd-pangkat {
+    text-align: center;
+    margin: 0;
+    line-height: 1.5;
+}
+.kp-ttd-nip {
+    text-align: center;
+    margin: 0;
+    line-height: 1.5;
+}

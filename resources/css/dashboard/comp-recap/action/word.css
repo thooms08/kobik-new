@@ -1,0 +1,21 @@
+/* =====================================================
+   action/word.css — Entry point
+   Import semua CSS partial halaman Buat Laporan Word.
+   File ini diimport oleh app.css.
+   CSS spesifik tiap section ada di folder action/word/.
+===================================================== */
+
+/* ── Layout & komponen utama halaman word.blade.php ── */
+@import './word/layout.css';
+
+/* ── Partial sections (pratinjau browser) ── */
+@import './word/kata-pengantar.css';
+@import './word/daftar-isi.css';
+@import './word/BAB-I.css';
+@import './word/BAB-II.css';
+@import './word/BAB-III.css';
+@import './word/tabel-rekap-tangkar.css';
+@import './word/tabel-rekap-lapor.css';
+
+/* ── Pratinjau & pemetaan alur dinamis ── */
+@import './word/preview-dinamis.css';

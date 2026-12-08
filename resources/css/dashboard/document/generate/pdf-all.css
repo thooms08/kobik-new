@@ -1,0 +1,583 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+.kop-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2pt;
+}
+
+.kop-table td {
+    padding: 0;
+    vertical-align: middle;
+}
+
+.kop-logo-cell {
+    width: 68pt;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.kop-logo {
+    width: 60pt;
+    height: auto;
+}
+
+.kop-text-cell {
+    text-align: center;
+    vertical-align: bottom;
+    padding: 0 6pt;
+    padding-bottom: 2pt;
+}
+
+.kop-spacer-cell {
+    width: 68pt;
+    vertical-align: bottom;
+}
+
+.k-pemerintah {
+    font-size: 15px;
+    font-weight: normal;
+    color: #000;
+    line-height: 1.3;
+}
+
+.k-dinas {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    line-height: 1.2;
+    margin-top: 1pt;
+}
+
+.k-alamat1,
+.k-alamat2 {
+    font-size: 11.5px;
+    color: #000;
+    line-height: 1.4;
+}
+
+.line-thick {
+    border-top: 3pt solid #000;
+    margin: 3pt 0 1pt;
+}
+
+.line-thin {
+    border-top: 1pt solid #000;
+    margin-bottom: 4pt;
+}
+
+.surat-body {
+    font-size: 15px;
+    text-align: justify;
+}
+
+.surat-body p {
+    margin: 4pt 0;
+    text-align: justify;
+}
+
+.surat-list {
+    margin: 2pt 0 4pt 20pt;
+    padding: 0;
+}
+
+.surat-list li {
+    margin-bottom: 2pt;
+}
+
+.section-title {
+    margin: 8pt 0 2pt;
+}
+
+.section-title-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.section-title-table td {
+    padding: 0;
+    vertical-align: top;
+    font-weight: bold;
+}
+
+.tbl-isu tr {
+    page-break-inside: avoid;
+}
+.tbl-isu thead {
+    display: table-header-group;
+}
+
+.tbl-isu td.c-center {
+    text-align: center;
+    vertical-align: top;
+}
+.st-point {
+    width: 24pt;
+    white-space: nowrap;
+}
+
+.section-body {
+    margin-left: 0;
+}
+
+.ttd-wrap {
+    margin-top: 16pt;
+    width: 100%;
+}
+
+.ttd-outer {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ttd-spacer-cell {
+    width: 55%;
+}
+
+.ttd-label-cell {
+    text-align: left;
+    font-weight: bold;
+    font-size: 13px;
+    padding-bottom: 6pt;
+    white-space: nowrap;
+    width: 45%;
+}
+
+.ttd-box-cell {
+    text-align: left;
+    vertical-align: top;
+    width: 45%;
+}
+
+.tte-box-table {
+    width: 7cm;
+    border: 1pt solid #000;
+    border-collapse: collapse;
+}
+
+.tte-box-table td {
+    padding: 3pt 6pt;
+    vertical-align: middle;
+    height: 2.52cm;
+}
+
+.tte-logo-cell {
+    width: 36pt;
+    text-align: center;
+}
+
+.tte-logo {
+    width: 32pt;
+    height: auto;
+}
+
+.tte-text-cell {
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.tte-gap {
+    height: 8pt;
+    line-height: 8pt;
+    font-size: 6pt;
+}
+
+.tembusan-wrap {
+    margin-top: 10pt;
+    font-size: 13px;
+}
+
+.col-berita {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.col-instansi {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.col-rekkom {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.lamp-title {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 0 0 2pt 0;
+    line-height: 1.3;
+}
+
+.lamp-subtitle {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 8pt 0;
+}
+
+.tbl-medsos,
+.tbl-koran {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: fixed;
+}
+
+.tbl-medsos th,
+.tbl-medsos td,
+.tbl-koran th,
+.tbl-koran td {
+    border: 0.75pt solid #000;
+    padding: 4pt 5pt;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.tbl-medsos th {
+    background-color: #8da8da;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tbl-koran th {
+    background-color: #ffff00;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.col-no {
+    text-align: center;
+    vertical-align: middle;
+}
+.col-account {
+    word-wrap: break-word;
+}
+.col-media {
+    word-wrap: break-word;
+}
+.col-img {
+    text-align: center;
+    vertical-align: middle;
+}
+.col-news {
+    word-wrap: break-word;
+}
+.col-inst {
+    word-wrap: break-word;
+}
+
+.page-break {
+    page-break-before: always;
+}
+
+.meta-table,
+.yth-section,
+.surat-body,
+.tembusan-wrap {
+    font-size: 15px;
+}
+
+.meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 6pt;
+}
+
+.meta-table td {
+    vertical-align: top;
+    padding: 0;
+}
+
+.meta-left {
+    width: 60%;
+}
+
+.meta-left-inner {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.meta-left-inner td {
+    padding: 1pt 3pt 1pt 0;
+    vertical-align: top;
+}
+
+.meta-left-inner .td-colon {
+    white-space: nowrap;
+    padding-right: 5pt;
+    width: 8pt;
+}
+
+.meta-right {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.yth-section {
+    margin: 7pt 0;
+}
+
+.yth-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.yth-table td {
+    vertical-align: top;
+    padding: 1px 0;
+}
+
+.yth-label {
+    width: 42px;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+.yth-no {
+    width: 20px;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+.yth-name {
+    vertical-align: top;
+}
+
+.yth-di {
+    padding-top: 4px;
+    vertical-align: top;
+}
+
+.yth-kota {
+    padding-top: 3px;
+    padding-left: 22px;
+    letter-spacing: 2px;
+    font-weight: normal;
+    vertical-align: top;
+}
+
+.tbl-isu {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 5pt 0;
+    table-layout: fixed;
+}
+
+.tbl-isu th,
+.tbl-isu td {
+    border: 0.75pt solid #000;
+    padding: 4pt 5pt;
+    vertical-align: top;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+}
+
+.tbl-isu th {
+    background-color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.b-section-title {
+    margin: 8pt 0 2pt;
+}
+
+.b-section-body {
+    margin-left: 10mm;
+}
+
+.b-section-body p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 4pt 0;
+    text-align: justify;
+}
+
+.b-data-terlampir {
+    margin-top: 4pt;
+    page-break-before: avoid;
+}
+
+.tbl-isu-b {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 15px;
+    line-height: 1.2;
+    margin: 5pt 0;
+    table-layout: fixed;
+}
+
+.b-row-header .b-th {
+    border: 0.75pt solid #000;
+    padding: 3pt 4pt;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    background-color: #ffffff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.b-row-data .b-td {
+    border: 0.75pt solid #000;
+    padding: 3pt 4pt;
+    vertical-align: top;
+    font-size: 15px;
+    line-height: 1.2;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.b-td-no {
+    text-align: left;
+    max-width: 4.1%;
+}
+.b-td-kategori {
+    text-align: left;
+    max-width: 12.5%;
+}
+.b-td-berita {
+    text-align: justify;
+    max-width: 19.7%;
+}
+.b-td-aduan {
+    text-align: center;
+    max-width: 7.6%;
+}
+.b-td-sumber {
+    text-align: center;
+    max-width: 9.5%;
+}
+.b-td-instansi {
+    text-align: left;
+    max-width: 12.4%;
+}
+.b-td-rekkom {
+    text-align: justify;
+    max-width: 34.2%;
+}
+
+.b-judul-text {
+    display: block;
+    font-weight: normal;
+    font-size: 15px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.b-sumber-spacer {
+    display: block;
+    height: 3pt;
+}
+
+.b-sumber-label {
+    display: block;
+    font-size: 11px;
+    color: #333333;
+    font-weight: normal;
+}
+
+.b-sumber-link {
+    display: block;
+    font-size: 11px;
+    color: #0066cc;
+    text-decoration: underline;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+
+.b-inst-list {
+    margin: 0;
+    padding: 0 0 0 16pt;
+    list-style-position: outside;
+    font-size: 15px;
+}
+
+.b-inst-list li {
+    margin: 0;
+    padding: 0 0 2pt 0;
+    font-size: 15px;
+}
+
+.b-inst-list li:last-child {
+    padding-bottom: 0;
+}
+
+.b-rekkom-list {
+    margin: 0;
+    padding: 0 0 0 16pt;
+    list-style-position: outside;
+    text-align: justify;
+    font-size: 15px;
+}
+
+.b-rekkom-list li {
+    font-size: 15px;
+    margin: 0;
+    padding: 0 0 3pt 0;
+    text-align: justify;
+}
+
+.b-rekkom-list li:last-child {
+    padding-bottom: 0;
+}
+
+/* Izinkan mPDF memotong baris tabel Bagian B di batas halaman */
+.tbl-isu-b,
+.tbl-isu-b tr,
+.tbl-isu-b td {
+    page-break-inside: auto;
+}
+
+
+/* Record panjang: sembunyikan garis horizontal antar baris split */
+.b-row-data.b-split .b-td {
+    border-top: 0;
+    border-bottom: 0;
+    padding-top: 1pt;
+    padding-bottom: 1pt;
+}
+.b-row-data.b-split .b-td-rekkom,
+.b-row-data.b-split .b-rekkom-list,
+.b-row-data.b-split .b-rekkom-list li {
+    text-align: left; /* agar sambungan antar potongan tidak terlihat */
+    padding-bottom: 0;
+}
+/* baris kosong penutup tabel di tiap halaman */
+.tbl-isu-b .b-edge-top,
+.tbl-isu-b .b-edge-bottom {
+    border: 0;
+    padding: 0;
+    height: 0;
+    font-size: 0;
+    line-height: 0;
+}
+.tbl-isu-b .b-edge-top { border-bottom: 0.75pt solid #000; }
+.tbl-isu-b .b-edge-bottom { border-top: 0.75pt solid #000; }
+.b-row-data.b-split .b-td.b-top { border-top: 0.75pt solid #000; }
+.b-row-data.b-split .b-td.b-bottom { border-bottom: 0.75pt solid #000; }
+
+

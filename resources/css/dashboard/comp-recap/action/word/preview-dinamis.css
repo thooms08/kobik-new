@@ -1,0 +1,36 @@
+/* =====================================================
+   action/word/preview-dinamis.css
+   Pratinjau laporan hasil perhitungan server + panel pemetaan.
+===================================================== */
+.word-upload-zone.is-drag { border-color: #1a6ee8; background: #eef4ff; }
+.word-upload-zone.has-file { border-color: #16a34a; }
+
+.wd-notes { margin: 12px 16px 0; font-size: .85rem; }
+.wd-summary { padding: 8px 12px; background: #eef4ff; border-radius: 8px; color: #1e3a8a; }
+.wd-warn { margin: 8px 0 0; padding: 8px 12px 8px 28px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; color: #9a3412; }
+.wd-warn li { margin-bottom: 4px; }
+
+.wd-mapping { margin: 12px 16px 0; padding: 12px; border: 1px solid #dbe3f0; border-radius: 10px; background: #fff; }
+.wd-map-title { font-weight: 600; font-size: .9rem; }
+.wd-map-hint { font-size: .78rem; color: #64748b; margin-bottom: 8px; }
+.wd-map-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px dashed #e2e8f0; }
+.wd-map-name { font-size: .82rem; }
+.wd-map-count { color: #64748b; }
+.wd-map-sugg { font-size: .7rem; background: #dcfce7; color: #166534; border-radius: 6px; padding: 1px 6px; }
+
+.wd-doc { background: #fff; color: #111; max-width: 820px; margin: 16px auto; padding: 32px 40px; font-family: "Times New Roman", serif; font-size: 13px; line-height: 1.55; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.wd-page-head { display: flex; justify-content: space-between; font: 600 9px Arial, sans-serif; background: #00b0f0; color: #fff; padding: 4px 8px; margin-bottom: 16px; }
+.wd-h { text-align: center; font-size: 15px; margin: 22px 0 10px; }
+.wd-muted { text-align: center; color: #94a3b8; font-style: italic; }
+.wd-cap { font-style: italic; font-size: 11px; margin: 10px 0 4px; }
+.wd-inst { margin-top: 18px; page-break-inside: avoid; }
+.wd-inst-title { font-weight: 700; }
+.wd-sub { font-weight: 700; margin: 8px 0 2px 18px; }
+.wd-tbl { width: 100%; border-collapse: collapse; font: 11px Calibri, Arial, sans-serif; margin: 6px 0 10px; }
+.wd-tbl th { background: #0070c0; color: #fff; padding: 3px 6px; border: 1px solid #000; text-align: center; }
+.wd-tbl td { padding: 2px 6px; border: 1px solid #000; }
+.wd-tbl td.num { text-align: right; }
+.wd-tbl tr.tot td { font-weight: 700; }
+.wd-cat { width: 70%; }
+
+.wd-map-use { border: 0; background: #166534; color: #fff; border-radius: 6px; padding: 0 6px; margin-left: 4px; font-size: .7rem; cursor: pointer; }

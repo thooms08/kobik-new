@@ -1,0 +1,244 @@
+#btnTambahAkun {
+    background-color: #1a6ee8 !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 9px 20px;
+    transition:
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+#btnTambahAkun:hover {
+    background-color: #1562d4 !important;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.18),
+        0 2px 6px rgba(26, 110, 232, 0.22);
+}
+
+#tabStatus.nav-tabs {
+    border-bottom: 2px solid #c3c7cf;
+}
+#tabStatus .nav-link {
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: #43474e;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 10px 18px;
+    margin-bottom: -2px;
+    transition:
+        color 0.18s ease,
+        border-color 0.18s ease;
+    background: transparent;
+}
+#tabStatus .nav-link:hover {
+    color: #1a6ee8;
+    background: transparent;
+}
+#tabStatus .nav-link.active {
+    color: #1a6ee8;
+    border-bottom-color: #1a6ee8;
+    background: transparent;
+    font-weight: 600;
+}
+
+#inputSearch {
+    border: 1.5px solid #c3c7cf;
+    background-color: #eaeef5;
+    border-radius: 9999px;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.875rem;
+    padding-left: 14px;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+    box-shadow: none !important;
+}
+#inputSearch:focus {
+    border-color: #1a6ee8;
+    border-width: 2px;
+    background-color: #ffffff;
+    outline: none;
+}
+
+#tabelStaff .table thead th {
+    background-color: #eaeef5;
+    color: #43474e;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #c3c7cf;
+    padding: 12px 16px;
+    font-family: "Roboto", sans-serif;
+}
+#tabelStaff .table tbody td {
+    padding: 13px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eaeef5;
+    font-family: "Roboto", sans-serif;
+    color: #1a1c1e;
+    font-size: 0.9rem;
+}
+#tabelStaff .table tbody tr:last-child td {
+    border-bottom: none;
+}
+#tabelStaff .table tbody tr:hover td {
+    background-color: #f7f9fc;
+}
+
+.badge-status-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background-color: #c8f0d8;
+    color: #0a4f26;
+    border: 1px solid #86efac;
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-family: "Roboto", sans-serif;
+}
+.badge-status-inactive {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background-color: #ffdad6;
+    color: #410002;
+    border: 1px solid #ffb4ab;
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-family: "Roboto", sans-serif;
+}
+
+.staff-avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #1a6ee8;
+    color: #ffffff;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-edit-staff {
+    background-color: #d8e6ff;
+    color: #001946;
+    border: 1px solid #a8c4f4;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    transition: background-color 0.18s ease;
+}
+.btn-edit-staff:hover {
+    background-color: #bdd4ff;
+    color: #001946;
+}
+.btn-hapus-staff {
+    background-color: #ffdad6;
+    color: #410002;
+    border: 1px solid #ffb4ab;
+    border-radius: 9999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    transition: background-color 0.18s ease;
+}
+.btn-hapus-staff:hover {
+    background-color: #ffb4ab;
+    color: #410002;
+}
+
+.modal .form-control,
+.modal .form-select {
+    border: 1.5px solid #c3c7cf;
+    background-color: #eaeef5;
+    border-radius: 8px;
+    color: #1a1c1e;
+    font-family: "Roboto", sans-serif;
+    font-size: 0.9375rem;
+    box-shadow: none !important;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+.modal .form-control:focus,
+.modal .form-select:focus {
+    border-color: #1a6ee8;
+    border-width: 2px;
+    background-color: #ffffff;
+    outline: none;
+}
+.modal .form-label {
+    font-family: "Roboto", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #43474e;
+}
+.modal .btn-primary {
+    background-color: #1a6ee8;
+    border: none;
+    border-radius: 9999px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+    transition: background-color 0.18s ease;
+}
+.modal .btn-primary:hover {
+    background-color: #1562d4;
+}
+.modal .btn-warning {
+    background-color: #7b5800;
+    border: none;
+    color: #ffffff;
+    border-radius: 9999px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+}
+.modal .btn-warning:hover {
+    background-color: #6a4a00;
+    color: #ffffff;
+}
+.modal .btn-secondary {
+    background-color: #eaeef5;
+    border: 1px solid #c3c7cf;
+    color: #43474e;
+    border-radius: 9999px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+}
+.modal .btn-secondary:hover {
+    background-color: #e0e4ec;
+    color: #1a1c1e;
+}
+.modal-content {
+    border-radius: 20px !important;
+    border: none !important;
+}
+.modal-header {
+    border-bottom: 1px solid #c3c7cf !important;
+    padding: 20px 24px 16px !important;
+}
+.modal-footer {
+    border-top: 1px solid #c3c7cf !important;
+    padding: 16px 24px 20px !important;
+}
+
+.username-chip {
+    display: inline-block;
+    background-color: #eaeef5;
+    color: #1a1c1e;
+    border: 1px solid #c3c7cf;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.82rem;
+    font-family: "Roboto Mono", monospace;
+}

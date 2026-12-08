@@ -1,0 +1,51 @@
+/* ============================================================
+   daftar-isi.css — pratinjau browser (action/word)
+============================================================ */
+
+.di-preview {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* Judul 18pt bold center */
+.di-preview .di-title {
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 14pt 0;
+    line-height: 1.2;
+}
+
+/* Tabel 3 kolom */
+.di-preview table.di-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12pt;
+}
+.di-preview table.di-tbl td {
+    border: none;
+    padding: 2pt 0;
+    vertical-align: bottom;
+    line-height: 1.4;
+}
+.di-preview td.di-label  { padding-right: 6pt; }
+.di-preview td.di-dots   { border-bottom: 1px dotted #000; padding: 0 4pt 1pt 4pt; white-space: nowrap; }
+.di-preview td.di-num    { width: 24pt; text-align: right; padding-left: 4pt; white-space: nowrap; }
+
+/* Level-1: rata kiri */
+.di-preview tr.di-l1 td.di-label { padding-left: 0; }
+
+/* Level-2: BAB (hanging indent) */
+.di-preview tr.di-l2 td.di-label { padding-left: 0; }
+.di-preview .di-bab-num  { display: inline-block; min-width: 1.3cm; vertical-align: top; }
+.di-preview .di-bab-text { display: inline-block; vertical-align: top; }
+
+/* Sub-entri instansi: indent 1.88cm */
+.di-preview tr.di-sub td.di-label { padding-left: 1.88cm; }
+.di-preview .di-sub-num  { display: inline-block; min-width: 0.7cm; vertical-align: top; }
+.di-preview .di-sub-text { display: inline-block; vertical-align: top; }
+
+/* LAMPIRAN-LAMPIRAN: tanpa dots & nomor */
+.di-preview tr.di-lampiran td.di-label { padding-left: 0; padding-top: 6pt; }

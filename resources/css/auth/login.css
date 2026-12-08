@@ -1,0 +1,177 @@
+:root {
+    --md-primary: #1a6ee8;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #d8e6ff;
+    --md-on-primary-container: #001946;
+    --md-secondary: #545e71;
+    --md-on-secondary: #ffffff;
+    --md-secondary-container: #d8e2f8;
+    --md-on-secondary-container: #111c2b;
+    --md-surface: #f7f9fc;
+    --md-surface-container: #eaeef5;
+    --md-surface-container-high: #e0e4ec;
+    --md-on-surface: #1a1c1e;
+    --md-on-surface-variant: #43474e;
+    --md-outline: #73777f;
+    --md-outline-variant: #c3c7cf;
+    --md-error: #ba1a1a;
+    --md-on-error: #ffffff;
+    --md-error-container: #ffdad6;
+    --md-surface-tint: rgba(26, 110, 232, 0.08);
+    --md-shape-extra-large: 28px;
+    --md-shape-large: 16px;
+    --md-shape-medium: 12px;
+    --md-shape-small: 8px;
+    --md-shape-full: 9999px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: "Roboto", sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.panel-left {
+    width: 42%;
+    flex-shrink: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2.5rem;
+    background-color: #0d47a1;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 992px) {
+    .panel-left {
+        display: flex;
+    }
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    top: 0;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    will-change: transform, opacity;
+}
+
+.particle.diamond {
+    --base-rot: 45deg;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.34);
+    border-radius: 2px;
+}
+
+.particle.ring {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.42);
+    border-radius: 50%;
+    background: transparent;
+}
+
+.particle.square {
+    width: 7px;
+    height: 7px;
+    background-color: rgba(255, 255, 255, 0.28);
+    border-radius: 2px;
+}
+
+.particle.cross::before,
+.particle.cross::after {
+    content: "";
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.36);
+}
+.particle.cross {
+    width: 12px;
+    height: 12px;
+}
+.particle.cross::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    margin-top: -1px;
+}
+.particle.cross::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(calc(var(--panel-h, 100vh) + 20px))
+            rotate(var(--base-rot, 0deg)) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateY(calc(var(--panel-h, 100vh) * -1 - 20px))
+            rotate(var(--base-rot, 0deg)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Particle positions, sizes and timing are generated in resources/js/auth/login.js */
+
+.panel-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(13, 71, 161, 0) 0%,
+        rgba(13, 71, 161, 0.4) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.panel-left-content {
+    position: relative;
+    z-index: 2;
+}
+
+.panel-left img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 1.75rem;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}

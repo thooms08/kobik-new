@@ -1,0 +1,109 @@
+:root {
+    --md-sys-color-primary: #1a6ee8;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #d8e6ff;
+    --md-sys-color-on-primary-container: #001946;
+    --md-sys-color-surface: #f7f9fc;
+    --md-sys-color-on-surface: #1a1c1e;
+    --md-sys-color-on-surface-variant: #43474e;
+    --md-sys-color-surface-container: #eaeef5;
+    --md-sys-color-outline-variant: #c3c7cf;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body,
+html {
+    height: 100%;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: "Roboto", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-container {
+    text-align: center;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+}
+
+.logo-placeholder {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1.75rem;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+.app-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+    color: var(--md-sys-color-primary);
+    line-height: 1.2;
+}
+
+.app-subtitle {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--md-sys-color-on-surface-variant);
+    letter-spacing: 0.1px;
+    margin-bottom: 0;
+}
+
+.divider {
+    width: 40px;
+    height: 2px;
+    background-color: var(--md-sys-color-primary-container);
+    border-radius: 2px;
+    margin: 1.5rem auto;
+}
+
+.m3-spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    border: 3.5px solid var(--md-sys-color-surface-container);
+    border-top-color: var(--md-sys-color-primary);
+    animation: m3-spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes m3-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#loading-text {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 1rem;
+}
+
+.m3-progress-track {
+    height: 4px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: var(--md-sys-color-surface-container);
+    overflow: hidden;
+}
+
+.m3-progress-bar {
+    height: 100%;
+    border-radius: 2px;
+    background-color: var(--md-sys-color-primary);
+    transition: width 0.1s linear;
+    width: 0%;
+}

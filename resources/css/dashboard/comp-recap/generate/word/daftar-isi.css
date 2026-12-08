@@ -1,0 +1,106 @@
+/* ============================================================
+   daftar-isi.css — mPDF generate
+   Font: Calibri 12pt
+   Sesuai dokumen asli (Laporan-Agustus-2025.docx):
+     - Judul "DAFTAR ISI"  : sz=36 → 18pt, bold, center
+     - Baris entri          : sz=24 → 12pt, Calibri
+     - Kolom dots           : titik-titik (border-bottom dotted)
+     - Kolom nomor          : right-align, lebar tetap
+     - Indent BAB II/III    : tab left=709 twip ≈ 1.25cm (hanging)
+     - Indent sub-instansi  : list decimal, left=1069 twip ≈ 1.88cm
+============================================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+    color: #000;
+    line-height: 1.5;
+}
+
+/* ── Judul "DAFTAR ISI" ── */
+.di-title {
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 18pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 14pt 0;
+    line-height: 1.2;
+}
+
+/* ── Tabel daftar isi — 3 kolom: label | dots | nomor ── */
+table.di-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Calibri, 'Calibri', Arial, sans-serif;
+    font-size: 12pt;
+}
+table.di-tbl td {
+    border: none;
+    padding: 2pt 0;
+    vertical-align: bottom;
+    line-height: 1.4;
+}
+
+/* Kolom label teks entri */
+td.di-label {
+    padding-right: 6pt;
+}
+
+/* Kolom titik-titik */
+td.di-dots {
+    border-bottom: 1px dotted #000;
+    padding: 0 4pt 1pt 4pt;
+    white-space: nowrap;
+    /* lebar kolom dots mengisi sisa ruang */
+}
+
+/* Kolom nomor halaman — kanan, lebar tetap */
+td.di-num {
+    width: 24pt;
+    text-align: right;
+    padding-left: 4pt;
+    white-space: nowrap;
+}
+
+/* ── Baris level-1: Kata Pengantar, Daftar Isi, Lampiran ── */
+tr.di-l1 td.di-label {
+    padding-left: 0;
+}
+
+/* ── Baris level-2: BAB I / II / III  (hanging indent)
+   "BAB II" di kolom kiri (min-width 1.3cm), teks melanjut di sebelah kanan
+── */
+tr.di-l2 td.di-label {
+    padding-left: 0;
+}
+.di-bab-num {
+    display: inline-block;
+    min-width: 1.3cm;    /* ruang untuk "BAB III " */
+    vertical-align: top;
+}
+.di-bab-text {
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* ── Sub-entri instansi (N. NAMA INSTANSI) — indent 1.88cm ── */
+tr.di-sub td.di-label {
+    padding-left: 1.88cm;
+}
+.di-sub-num {
+    display: inline-block;
+    min-width: 0.7cm;    /* "10. " membutuhkan sedikit lebih */
+    vertical-align: top;
+}
+.di-sub-text {
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* ── Baris "LAMPIRAN-LAMPIRAN" tanpa dots & nomor ── */
+tr.di-lampiran td.di-label {
+    padding-left: 0;
+    padding-top: 6pt;
+}

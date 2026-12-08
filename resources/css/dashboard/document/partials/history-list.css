@@ -1,0 +1,187 @@
+.history-table thead th {
+    background-color: #eaeef5;
+    color: #43474e;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid #c3c7cf;
+    padding: 12px 16px;
+    white-space: nowrap;
+    font-family: "Roboto", sans-serif;
+}
+.history-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eaeef5;
+    font-size: 0.9rem;
+    color: #1a1c1e;
+    font-family: "Roboto", sans-serif;
+}
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.history-table tbody tr:hover td {
+    background-color: #f7f9fc;
+}
+
+.doc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    margin-right: 4px;
+    margin-bottom: 3px;
+}
+.doc-badge-rek {
+    background-color: #c8f0d8;
+    color: #0a4f26;
+    border: 1px solid #86efac;
+}
+.doc-badge-med {
+    background-color: #c6e8ff;
+    color: #00325b;
+    border: 1px solid #7dd3fc;
+}
+.doc-badge-kor {
+    background-color: #fdedc7;
+    color: #4b3a00;
+    border: 1px solid #fcd34d;
+}
+.doc-badge-none {
+    background-color: #eaeef5;
+    color: #73777f;
+    border: 1px solid #c3c7cf;
+    font-style: italic;
+}
+
+.btn-aksi {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition:
+        background-color 0.18s ease,
+        box-shadow 0.18s ease;
+    line-height: 1.2;
+    font-family: "Roboto", sans-serif;
+}
+.btn-aksi-edit {
+    background-color: #d8e6ff;
+    color: #001946;
+    border-color: #a8c4f4;
+}
+.btn-aksi-edit:hover {
+    background-color: #bdd4ff;
+    color: #001946;
+}
+.btn-aksi-hapus {
+    background-color: #ffdad6;
+    color: #410002;
+    border-color: #ffb4ab;
+}
+.btn-aksi-hapus:hover {
+    background-color: #ffb4ab;
+    color: #410002;
+}
+.btn-aksi-unduh {
+    background-color: #c8f0d8;
+    color: #0a4f26;
+    border-color: #86efac;
+}
+.btn-aksi-unduh:hover {
+    background-color: #a6e8c0;
+    color: #0a4f26;
+}
+
+.modal-action-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid #c3c7cf;
+    border-radius: 12px;
+    background-color: #eaeef5;
+    text-decoration: none;
+    color: #1a1c1e;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: "Roboto", sans-serif;
+}
+.modal-action-item:hover {
+    border-color: #73777f;
+    background-color: #e0e4ec;
+    color: #1a1c1e;
+}
+.modal-action-item.danger {
+    color: #410002;
+    border-color: #ffb4ab;
+    background-color: #ffdad6;
+}
+.modal-action-item.danger:hover {
+    background-color: #ffb4ab;
+    border-color: #ff897d;
+    color: #410002;
+}
+.modal-action-item.disabled-item {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.modal-action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.92rem;
+}
+.dev-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    background-color: #eaeef5;
+    color: #43474e;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.history-row-hidden {
+    display: none;
+}
+
+.btn-lihat-semua {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background-color: #eaeef5;
+    border: none;
+    border-top: 1px solid #c3c7cf;
+    color: #1a6ee8;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+    font-family: "Roboto", sans-serif;
+}
+.btn-lihat-semua:hover {
+    background-color: #d8e6ff;
+}
+.btn-lihat-semua i {
+    margin-right: 6px;
+}
