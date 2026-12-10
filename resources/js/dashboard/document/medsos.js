@@ -183,6 +183,11 @@
             card.querySelectorAll(".baris-image").forEach(function (inp) {
                 inp.name = "rows[" + i + "][images][]";
             });
+            card.querySelectorAll('input[name*="[existing_images]"]').forEach(
+                function (inp) {
+                    inp.name = "rows[" + i + "][existing_images][]";
+                },
+            );
             card.querySelector(".baris-news").name = "rows[" + i + "][news]";
             card.querySelectorAll(".instansi-input").forEach(function (inp) {
                 inp.name = "rows[" + i + "][instations][]";
@@ -199,7 +204,9 @@
             imgInput.addEventListener("change", function () {
                 var file = imgInput.files[0];
                 if (!file) {
+                    if (previewImg) previewImg.src = "";
                     previewWrap.classList.remove("show");
+                    scheduleRender();
                     return;
                 }
                 if (file.size > 2 * 1024 * 1024) {

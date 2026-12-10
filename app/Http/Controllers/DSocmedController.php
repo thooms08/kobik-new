@@ -9,6 +9,7 @@ use App\Models\DocumentBundle;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mpdf\Mpdf;
@@ -65,7 +66,8 @@ class DSocmedController extends Controller
             if (!empty($rowData['images'])) {
                 foreach ($rowData['images'] as $imageFile) {
                     if ($imageFile && $imageFile->isValid()) {
-                        $imageName = bin2hex(random_bytes(16)) . '.' . $imageFile->getClientOriginalExtension();
+                        $ext = $imageFile->getClientOriginalExtension() ?: $imageFile->extension();
+                        $imageName = bin2hex(random_bytes(16)) . ($ext ? '.' . $ext : '');
                         $imageFile->storeAs('assets/socmed-images', $imageName, 'public');
                         Simage::create(['socmed_id' => $socmed->id, 'image' => $imageName]);
                     }
@@ -131,7 +133,7 @@ class DSocmedController extends Controller
         $rows = $allRows->map(function ($row) {
             $imagePaths = [];
             foreach ($row->s_images as $img) {
-                $p = storage_path('app/public/assets/socmed-images/' . $img->image);
+                $p = Storage::disk('public')->path('assets/socmed-images/' . $img->image);
                 if (file_exists($p)) $imagePaths[] = $p;
             }
             return [
@@ -205,6 +207,8 @@ class DSocmedController extends Controller
             'rows.*.socmed_account'      => 'required|string|max:255',
             'rows.*.images'              => 'nullable|array',
             'rows.*.images.*'            => 'image|mimes:jpeg,png,webp|max:2048',
+            'rows.*.existing_images'     => 'nullable|array',
+            'rows.*.existing_images.*'   => 'nullable|string',
             'rows.*.news'                => 'required|string',
             'rows.*.instations'          => 'required|array|min:1',
             'rows.*.instations.*'        => 'required|string|max:255',
@@ -219,66 +223,99 @@ class DSocmedController extends Controller
             'rows.*.instations.*.required'   => 'Nama instansi tidak boleh kosong.',
         ]);
 
-        $bundleToUpdate = DocumentBundle::where('socmed_id', $socmed->id)->first();
-
         $groupUuid = $socmed->group_uuid ?? (string) Str::uuid();
         $groupRows = $socmed->group_uuid
             ? Socmed::where('group_uuid', $socmed->group_uuid)->with('s_images')->get()
             : collect([$socmed->load('s_images')]);
 
-        foreach ($groupRows as $row) {
-            foreach ($row->s_images as $img) {
-                Storage::disk('public')->delete('assets/socmed-images/' . $img->image);
-            }
-            $row->s_images()->delete();
-            $row->s_instations()->delete();
-            $row->delete();
-        }
+        $bundleToUpdate = DocumentBundle::whereIn('socmed_id', $groupRows->pluck('id'))->first();
 
-        $firstSocmed = null;
+        // Kumpulkan gambar lama milik grup ini sebelum record dihapus agar validasi kepemilikan valid.
+        $ownedExistingImages = $groupRows
+            ->flatMap(fn($row) => $row->s_images->pluck('image'))
+            ->filter()
+            ->unique()
+            ->flip();
+
+        $firstSocmed        = null;
+        $keptExistingImages = [];
+        $newlyStoredImages  = [];
+
         Storage::disk('public')->makeDirectory('assets/socmed-images');
 
-        foreach ($request->rows as $rowData) {
-            $newSocmed = Socmed::create([
-                'group_uuid'     => $groupUuid,
-                'socmed_account' => $rowData['socmed_account'],
-                'news'           => $rowData['news'],
-            ]);
+        try {
+            DB::transaction(function () use ($request, $groupRows, $groupUuid, $ownedExistingImages, $bundleToUpdate, &$firstSocmed, &$keptExistingImages, &$newlyStoredImages) {
+                foreach ($request->rows as $rowData) {
+                    $newSocmed = Socmed::create([
+                        'group_uuid'     => $groupUuid,
+                        'socmed_account' => $rowData['socmed_account'],
+                        'news'           => $rowData['news'],
+                    ]);
 
-            if (!empty($rowData['images'])) {
-                foreach ($rowData['images'] as $imageFile) {
-                    if ($imageFile && $imageFile->isValid()) {
-                        // LOW-04: gunakan random_bytes untuk nama file yang aman
-                        $imageName = bin2hex(random_bytes(16)) . '.' . $imageFile->getClientOriginalExtension();
-                        $imageFile->storeAs('assets/socmed-images', $imageName, 'public');
-                        Simage::create(['socmed_id' => $newSocmed->id, 'image' => $imageName]);
+                    // HIGH-04: validasi existing_images — tolak path traversal, deduplikasi, & verifikasi kepemilikan dari grup sebelum dihapus
+                    if (!empty($rowData['existing_images']) && is_array($rowData['existing_images'])) {
+                        $rowKept = [];
+                        foreach ($rowData['existing_images'] as $rawExistingName) {
+                            $rawExistingName = (string) $rawExistingName;
+                            $existingName = basename($rawExistingName);
+                            if (!$existingName || $existingName !== $rawExistingName || isset($rowKept[$existingName])) {
+                                continue;
+                            }
+                            if (!$ownedExistingImages->has($existingName)) {
+                                continue;
+                            }
+                            if (Storage::disk('public')->exists('assets/socmed-images/' . $existingName)) {
+                                Simage::create(['socmed_id' => $newSocmed->id, 'image' => $existingName]);
+                                $rowKept[$existingName] = true;
+                                $keptExistingImages[$existingName] = true;
+                            }
+                        }
+                    }
+
+                    if (!empty($rowData['images'])) {
+                        foreach ($rowData['images'] as $imageFile) {
+                            if ($imageFile && $imageFile->isValid()) {
+                                // LOW-04: gunakan random_bytes untuk nama file yang aman
+                                $ext = $imageFile->getClientOriginalExtension() ?: $imageFile->extension();
+                                $imageName = bin2hex(random_bytes(16)) . ($ext ? '.' . $ext : '');
+                                $imageFile->storeAs('assets/socmed-images', $imageName, 'public');
+                                $newlyStoredImages[] = $imageName;
+                                Simage::create(['socmed_id' => $newSocmed->id, 'image' => $imageName]);
+                            }
+                        }
+                    }
+
+                    foreach ($rowData['instations'] as $instName) {
+                        SInstation::create(['socmed_id' => $newSocmed->id, 'name' => $instName]);
+                    }
+
+                    if (!$firstSocmed) {
+                        $firstSocmed = $newSocmed;
                     }
                 }
-            }
 
-            // HIGH-04: validasi existing_images — basename + verifikasi kepemilikan via group_uuid
-            if (!empty($rowData['existing_images'])) {
-                foreach ($rowData['existing_images'] as $existingName) {
-                    $existingName = basename((string) $existingName); // strip path traversal
-                    if (!$existingName) continue;
-                    $owned = Simage::where('image', $existingName)
-                        ->whereHas('socmed', fn($q) => $q->where('group_uuid', $groupUuid))
-                        ->exists();
-                    if ($owned) {
-                        Simage::create(['socmed_id' => $newSocmed->id, 'image' => $existingName]);
-                    }
+                if ($bundleToUpdate) {
+                    $bundleToUpdate->update(['socmed_id' => $firstSocmed->id]);
                 }
-            }
 
-            foreach ($rowData['instations'] as $instName) {
-                SInstation::create(['socmed_id' => $newSocmed->id, 'name' => $instName]);
+                foreach ($groupRows as $row) {
+                    $row->s_images()->delete();
+                    $row->s_instations()->delete();
+                    $row->delete();
+                }
+            });
+        } catch (\Throwable $e) {
+            foreach ($newlyStoredImages as $newImageName) {
+                Storage::disk('public')->delete('assets/socmed-images/' . $newImageName);
             }
-
-            if (!$firstSocmed) $firstSocmed = $newSocmed;
+            throw $e;
         }
 
-        if ($bundleToUpdate) {
-            $bundleToUpdate->update(['socmed_id' => $firstSocmed->id]);
+        // Hapus file fisik lama hanya jika tidak lagi dipertahankan di data baru.
+        foreach ($ownedExistingImages->keys() as $oldImageName) {
+            if (!isset($keptExistingImages[$oldImageName])) {
+                Storage::disk('public')->delete('assets/socmed-images/' . $oldImageName);
+            }
         }
 
         ActivityLog::create([
